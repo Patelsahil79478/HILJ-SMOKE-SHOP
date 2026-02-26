@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahil Smoke Shop</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+header{
+background:black;
+padding:20px;
+text-align:center;
+}
+.banner{
+background:#e63946;
+padding:10px;
+text-align:center;
+font-weight:bold;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+.card{
+background:#1b1b1b;
+padding:15px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 0 10px #000;
+}
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+.deal{
+color:#00ff99;
+font-weight:bold;
+}
+button{
+background:#e63946;
+border:none;
+padding:10px 15px;
+color:white;
+cursor:pointer;
+border-radius:6px;
+margin-top:5px;
+}
+footer{
+background:black;
+text-align:center;
+padding:20px;
+}
+#ageGate{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+.search{
+text-align:center;
+margin:20px;
+}
+input{
+padding:8px;
+width:60%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="ageGate">
+<h2>⚠️ Must be 21+ to Enter</h2>
+<button onclick="enterSite()">I Confirm 21+</button>
+</div>
+
+<header>
+<h1>Sahil Smoke Shop</h1>
+<p>In-Store Pickup Only • Valid ID Required</p>
+</header>
+
+<div class="banner">
+🔥 WEEKLY DEAL: 2 Geek Bar for $40
+</div>
+
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search product..." onkeyup="searchProduct()">
+</div>
+
+<section class="products" id="productList"></section>
+
+<footer>
+<button onclick="window.location.href='tel:+14239232859'">📞 Call</button>
+<button onclick="window.location.href='https://wa.me/14239232859'">💬 WhatsApp</button>
+<p>📍 Morristown, Tennessee</p>
+</footer>
+
+<script>
+
+function enterSite(){
+document.getElementById("ageGate").style.display="none";
+}
+
+const products = [
+{
+name:"Geek Bar Pulse",
+price:"$22",
+deal:"2 for $40",
+image:"https://via.placeholder.com/300"
+},
+{
+name:"Hookah Set",
+price:"$89",
+deal:"10% OFF",
+image:"https://via.placeholder.com/300"
+}
+];
+
+function displayProducts(list){
+const container=document.getElementById("productList");
+container.innerHTML="";
+list.forEach(product=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${product.image}">
+<h3>${product.name}</h3>
+<p>${product.price}</p>
+<p class="deal">${product.deal}</p>
+<button>Reserve for Pickup</button>
+</div>`;
+});
+}
+
+function searchProduct(){
+let input=document.getElementById("searchInput").value.toLowerCase();
+let filtered=products.filter(p=>p.name.toLowerCase().includes(input));
+displayProducts(filtered);
+}
+
+displayProducts(products);
+
+</script>
+
+</body>
+</html>
